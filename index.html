@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="手机银行 e 开户推广拉新 AI 助手">
+    <title>e 开户助手 - 工作流管理</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 顶部工具栏 -->
+        <header class="app__header">
+            <h1 class="app__title">e 开户助手</h1>
+            <div class="app__actions">
+                <button class="btn btn--primary" id="addWorkflowBtn" aria-label="新建工作流">
+                    <span class="btn__icon">+</span>
+                    <span class="btn__text">新建工作流</span>
+                </button>
+                <button class="btn btn--secondary" id="exportBtn" aria-label="导出数据">
+                    <span class="btn__icon">⤓</span>
+                    <span class="btn__text">导出</span>
+                </button>
+                <button class="btn btn--secondary" id="importBtn" aria-label="导入数据">
+                    <span class="btn__icon">⤒</span>
+                    <span class="btn__text">导入</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 工作流容器 -->
+        <main class="app__workspace" id="workspace">
+            <div class="workspace__empty" id="emptyState">
+                <div class="empty-state">
+                    <p class="empty-state__message">暂无工作流</p>
+                    <p class="empty-state__hint">点击"新建工作流"开始</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- 工作流窗口模板 -->
+        <template id="workflowWindowTemplate">
+            <article class="workflow-window" data-workflow-id="">
+                <header class="workflow-window__header">
+                    <div class="workflow-window__title-group">
+                        <h2 class="workflow-window__title" contenteditable="true">客户工作流</h2>
+                        <span class="workflow-window__status" data-status="pending">待处理</span>
+                    </div>
+                    <div class="workflow-window__meta">
+                        <time class="workflow-window__time"></time>
+                        <span class="workflow-window__step">步骤 0/10</span>
+                    </div>
+                    <div class="workflow-window__controls">
+                        <button class="control-btn control-btn--minimize" aria-label="最小化" title="最小化">
+                            <span>−</span>
+                        </button>
+                        <button class="control-btn control-btn--close" aria-label="关闭" title="关闭">
+                            <span>×</span>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="workflow-window__body">
+                    <div class="workflow-window__diagram">
+                        <div class="mermaid-container" id="mermaid-"></div>
+                    </div>
+                    <div class="workflow-window__notes">
+                        <label class="notes__label">操作笔记：</label>
+                        <textarea class="notes__textarea" placeholder="记录客户信息、问题和处理进度..."></textarea>
+                    </div>
+                </div>
+
+                <footer class="workflow-window__footer">
+                    <div class="workflow-window__progress">
+                        <div class="progress-bar">
+                            <div class="progress-bar__fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="workflow-window__actions">
+                        <button class="btn btn--small btn--success" data-action="next">下一步</button>
+                        <button class="btn btn--small btn--secondary" data-action="save">保存</button>
+                        <button class="btn btn--small btn--warning" data-action="reset">重置</button>
+                    </div>
+                </footer>
+            </article>
+        </template>
+    </div>
+
+    <!-- 隐藏的文件输入用于导入 -->
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+    <!-- 依赖库 -->
+    <script type="module">
+        import mermaid from 'https://unpkg.com/mermaid@10/dist/mermaid.esm.min.mjs';
+        window.mermaid = mermaid;
+        mermaid.initialize({ startOnLoad: false, theme: 'default' });
+    </script>
+    
+    <!-- 应用脚本 -->
+    <script type="module" src="scripts/storage.js"></script>
+    <script type="module" src="scripts/workflow.js"></script>
+    <script type="module" src="scripts/window-manager.js"></script>
+    <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

@@ -25,7 +25,10 @@
 
 ## 🚀 快速开始
 
-开始试用 `https://xq86.dpdns.org/ai-workflow/e-account-opening` 
+开始试用
+- <https://xq86.pythonanywhere.com/ai/>
+
+- coming soon... <https://xq86.dpdns.org/ai-workflow>
 
 ### 基本操作
 
